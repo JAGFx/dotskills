@@ -19,7 +19,7 @@ A dev journal is the one doc that carries a dev from the spec to the deployment.
 ## File and language
 
 - The journal: `docs/features/<domain>/<feature>.md`, or the project's own docs folder. The front contract next to it: `<feature>-front.md`.
-- The journal is in English. The raw spec stays as is. Every question to the PO, the front or the team is in French, even in the table of an English journal. The front contract is in French.
+- The journal is in English, except the titles of the subjects and steps (plan and §6), in French. The raw spec stays as is. Every question to the PO, the front or the team is in French, even in the table of an English journal. The front contract is in French.
 
 ## Skeleton
 
@@ -31,7 +31,7 @@ The type of dev changes the content of some sections, never the structure:
 
 | § | Feature | Rework | Bug fix |
 |---|---|---|---|
-| Plan | optional `Spec` column (steps or rules of the spec) | optional `Deploy` column when several deployments | `Size` column, an estimate line under the table |
+| Plan | optional `Spec` column (steps or rules of the spec) | optional `Deploy` column when several deployments | — |
 | 1 Why | the goal of the spec | the goal and the problems observed | a concrete dated scenario, then the expected behavior |
 | 3 Spec | raw, IDs added, coverage table | raw | *Origin*: the tickets that introduced the behavior |
 | 4 Before | existing behavior | plus the reference measures | existing behavior |
@@ -45,8 +45,9 @@ The type of dev changes the content of some sections, never the structure:
 
 - **Title and ticket**, the scope in one sentence, the branch (and its base), the links: front contract, ADR, previous phase. A `Branches:` line under the status when branches are stacked.
 - **Status**: a dated blockquote, three lines at most: the last thing done, the next step, what blocks. No history: the plan and git carry it.
-- **Plan**: columns `# | Step | Depends on | Status | Waiting for`. *Depends on* lists steps; *Waiting for* lists questions or people. Optional columns: `Spec`, `Size`, `Deploy`, `Branch` (several PRs).
+- **Plan**: columns `# | Step | Depends on | Status | Waiting for`. *Depends on* lists steps; *Waiting for* lists questions or people. Optional columns: `Spec`, `Deploy`, `Branch` (several PRs). No size nor time estimate, whatever the type of dev.
   - A parent subject in bold, without status; its steps `N.M`; a step split again, `N.Ma`.
+  - A title says what the step achieves, business-wise (« les paiements d'abonnement d'un pro partent sur le wallet de Liberlo »), not the technical means (« l'ajout de carte ouvre son paiement récurrent vers Liberlo »): the how is settled in the step's brainstorm.
   - Statuses: `To do`, `Validated` (brainstorm validated, not coded), `Done`, `Removed (YYYY-MM-DD): <reason>`. A reworked step stays on its row: `Done (reworked YYYY-MM-DD)`.
   - Under the table, a *Logical order* paragraph: why this order, what can run in parallel, the deployments.
   - The plan reflects how the dev is organized, not the history of the back-and-forth: a step taken up again is merged into its original row (its history in one sentence at most, « first X, then moved… »), never a new sub-step.
@@ -64,7 +65,7 @@ The type of dev changes the content of some sections, never the structure:
 3. **Spec**: the raw spec, as is, with IDs added (R1… for the rules, AC1… for the acceptance criteria). For a feature, a coverage table `Spec | Step | Coverage` once the plan exists.
 4. **Before**: the existing behavior, dated: what the code does today, its entry points, its readers.
 5. **Target**: the overall picture when the subjects are intertwined (flows, architecture, Mermaid); « — » when the steps suffice.
-6. **Steps**: per step, `### N.M <Title>`, then:
+6. **Steps**: per step, `### N.M <Title>` (the title of the plan), then:
    - one line: what it covers, business-wise;
    - **Spec**: every passage of the spec touching it, quoted;
    - **Decided**: written once the brainstorm is validated;

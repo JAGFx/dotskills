@@ -6,10 +6,10 @@
 
 ## Plan
 
-| #   | Step          | Depends on | Status | Waiting for |
-|-----|---------------|------------|--------|-------------|
-| 1   | **<Subject>** |            |        |             |
-| 1.1 | <Step>        |            | To do  |             |
+| #   | Step                           | Depends on | Status | Waiting for |
+|-----|--------------------------------|------------|--------|-------------|
+| 1   | **<Sujet>**                    |            |        |             |
+| 1.1 | <Objectif métier, en français> |            | To do  |             |
 
 Logical order: <why this order, what can run in parallel, the deployments>.
 
@@ -49,7 +49,7 @@ Priority: P1 changes the design or the scope, to ask first; P2 needed before its
 
 ## 6. Steps
 
-### 1.1 <Step>
+### 1.1 <Objectif métier, en français>
 
 <What this step covers, business-wise, in one line.>
 
