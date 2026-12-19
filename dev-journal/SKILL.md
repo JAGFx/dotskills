@@ -15,6 +15,7 @@ A dev journal is the one doc that carries a dev from the spec to the deployment.
 - **Factual first.** The framing (spec, existing behavior, questions) states facts; execution proposals come with the plan and the steps.
 - **Own scope only.** Write about what the project owns. For an API: what it exposes or refuses (fields, HTTP codes, business rules). The UI (messages, buttons, screens, journeys) belongs to the front: out of the journal, the questions and the contracts. A front step of the spec leaves the plan; only the raw spec keeps it.
 - **Spec and existing behavior prevail.** Mockups are indicative: read them for what the back must provide; a gap between a mockup and the spec or the existing behavior is not a question.
+- **Learn from the corrections.** What the user corrects or has redone is a lesson, not a one-off. Before each commit, the corrections become a list of lessons; once the user validates it, each lesson goes where it will be read (the project's skills, docs and instructions) and into memory (W4, *Feedback review*).
 
 ## File and language
 
@@ -106,6 +107,7 @@ Beats 1 to 3 stay factual: no execution proposal (data model, API, architecture)
 4. **Brainstorm**: numbered points (`3.1-1`…), each with the choice, the alternatives and a recommendation; the tests considered; the API contract as JSON examples when the step touches it; the open points, which become questions.
 5. **Fine split**, at every step:
    - sub-steps, each a commit green on its own, in a logical order, with a rough count of the files touched (tests included);
+   - a sub-step that changes a rule carries the update of the project's docs and skills describing it: no separate documentation sub-step for it, later;
    - PRs of one or more sub-steps, around 50 files: an order of magnitude to keep in mind, hard to estimate, not a rule;
    - beyond it, split further, or stack the branches (one per PR, each from the previous one);
    - the sub-steps added to the plan (`Branch` column when several PRs).
@@ -116,18 +118,31 @@ Beats 1 to 3 stay factual: no execution proposal (data model, API, architecture)
 - A decision taken on the way goes to §6 or §7, dated.
 - A gap with the spec becomes a question.
 - A finding outside the scope goes to §10, not fixed.
+- A defect found in the scope (a race, an orphan, a failure path) is fixed or asked, never written down as accepted: accepting it is the user's call.
+- A correction from the user (a FIXME note, a proposal rejected or reworked, « en quoi c'est utile ? », a rule recalled) is kept for the feedback review of the sub-step (W4).
 - A step taken up again is merged into its row.
 - The journal moves with the code and goes in the same commit.
 
 ### W4. Closing a sub-step
 
 1. The tests of the step green, the formatter run; §8 updated.
-2. API contract touched: generate and check the API types at this sub-step, not at the end (the project's type generation); every endpoint touched titled and described in the API doc; the front contract updated; a change after the contract was handed over to the front signaled in *Waiting for*.
-3. Its deployment items added to §9: migration, one-time operation, env variable, cron, command to run.
-4. The user's FIXME review, when asked.
-5. The plan at `Done`, the status rewritten.
-6. Commit only when the user asks, the journal included.
-7. The next step proposed in a line.
+2. A rule changed by the sub-step: the project's docs and skills that describe it updated in this sub-step, never deferred; search the former wording in them to find every place.
+3. API contract touched: generate and check the API types at this sub-step, not at the end (the project's type generation); every endpoint touched titled and described in the API doc; the front contract updated; a change after the contract was handed over to the front signaled in *Waiting for*.
+4. Its deployment items added to §9: migration, one-time operation, env variable, cron, command to run.
+5. The user's FIXME review, when asked: search the notes case-insensitively (`FIXME`, `FIXMe`, `fixme`) in the code, the tests, the config and the docs; handle each one (fix it, or answer a question note in the conversation), remove it once handled, list them all in the answer.
+6. The plan at `Done`, the status rewritten.
+7. **Feedback review**, before the commit (see below).
+8. Commit only when the user asks, the journal included.
+9. The next step proposed in a line.
+
+#### Feedback review
+
+Go over what the user corrected or had redone since the last commit: FIXME notes, proposals rejected or reworked, questions on the use of a piece, a rule recalled, a defect they refused to accept, a reminder of the process.
+
+1. **List**, one line per item: what happened, the lesson in one sentence, where it goes (which skill, doc, project instruction, memory). Look first for the rule that already existed and was not applied: the lesson is then to strengthen it where it is read, or to add a self-review check, never to write it a second time. Group the items that share one cause.
+2. **Validation**: nothing is written before the user validates the list; they may drop, merge or redirect an item.
+3. **Once validated**, in the same sub-step: the project's skills, docs (ADR, business rules) and instructions (`CLAUDE.md`) updated; each lesson saved in memory as a behavior (what to do differently, and why), pointing to the skill that now holds the rule rather than copying it. The project files go in the commit of the sub-step.
+4. Nothing corrected since the last commit: one line says so, and the commit follows.
 
 ### W5. Resuming (« où on en est »)
 
@@ -151,6 +166,7 @@ An answer received: a dated decision (§7), the question out of the table, the s
 - The full test suite.
 - A simulated merge on the base branch, for the conflicts.
 - A global review, limited to the feature: a preexisting gap on something the feature does not touch is not reported, not even as out of scope.
+- The feedback review (W4) over the whole dev: the lessons that recur across sub-steps, and the corrections no sub-step caught.
 
 ### W8. Post-dev
 
