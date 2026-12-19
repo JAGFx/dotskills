@@ -25,7 +25,7 @@ Three writes belong to the review and stay allowed: the conventions index (`~/.c
 
 ## Instructions and memory
 
-Read at step 1, then reread before the blind review (step 5) and before the comments (step 8): a long session fades them, and they hold the user's preferences on how to review and how to write.
+Read at step 1: they hold the user's preferences on how to review and how to write.
 
 - **Global**: `~/.claude/CLAUDE.md` and what it imports, and the user's global memory when there is one.
 - **Project**: the reviewed repo's memory, `~/.claude/projects/<repo path, / as ->/memory/` (`MEMORY.md`, then the entries relevant to the PR); its `CLAUDE.md`, `.claude/CLAUDE.md` and `CLAUDE.local.md`.
@@ -98,7 +98,7 @@ Before keeping a finding, check it on the PR's head: the line is there, nothing 
 2. **Business recall.** The ticket, found from the PR (description, title, branch name, linked issues): Jira through its MCP, an issue through `gh` or `glab`, the dev journal of the feature when the PR carries one. A few lines: who, which journey, which rule, the acceptance criteria. No ticket: say so, then ask the user for the need or go on with the code alone, stated.
 3. **What the author did.** Factual, no judgment: the approach in two or three sentences, the areas touched by layer, the size (files, lines, commits), the CI status, the deployment it implies when visible (migration, config).
 4. **Index.** Built or refreshed. Silent when nothing changed, one line when it was updated, the rules shown for validation when it was built.
-5. **Claude's review, blind.** The instructions and memory reread first. Written to a scratchpad file (`pr-<n>-review.md`), not printed in the conversation. Claude says it is ready and waits for the user's review.
+5. **Claude's review, blind.** Written to a scratchpad file (`pr-<n>-review.md`), not printed in the conversation. Claude says it is ready and waits for the user's review.
 6. **The user's review.** Notes in the conversation, or comments already on the PR, read through `gh` or `glab`. Claude does not comment on them before step 7.
 7. **Confrontation.** Claude's review shown, then a table `Point | Toi | Claude | Verdict`:
    - in both: merged, the best wording kept;
@@ -107,7 +107,7 @@ Before keeping a finding, check it on the PR's head: the line is there, nothing 
    - a disagreement: settled on the code, the user decides.
 
    The comments of other reviewers already on the PR are read here, so as not to repeat them. The index learns (*Learning*). The user validates the final list.
-8. **Comments.** The instructions and memory reread first. In French, addressed to the author, in the register the user uses on the team's PRs:
+8. **Comments.** In French, addressed to the author, in the register the user uses on the team's PRs:
    - inline, anchored on a line of the diff: the label (`**Bloquant :**`, `**Suggestion :**`…), the problem, its consequence, the suggestion, as a `suggestion` block when it is a direct replacement;
    - a point on a line outside the diff goes to the general comment;
    - the general comment: the summary, what is good, the blocking points, a proposed verdict (approve, request changes, comment) that the user decides.
