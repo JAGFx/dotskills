@@ -7,13 +7,6 @@ description: Write or update an Architecture Decision Record (ADR), in French. U
 
 An **Architecture Decision Record (ADR)** is a short, immutable document that captures an important architecture decision: its context, the options considered, and the rationale behind the chosen option.
 
-## Why ADRs?
-
-- Trace the history of technical decisions
-- Ease onboarding of new team members
-- Avoid rehashing the same debates
-- Document rejected alternatives (and why)
-
 ## Language
 
 ADRs are written in **French**: headings, content and status labels. Code identifiers stay as they are.
